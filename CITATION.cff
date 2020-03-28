@@ -6,4 +6,5 @@ authors:
 title: "ASTROLABIUM: Astronomy, geometry and the astrolabe reconstructed in software"
 version: 1.0.0
 date-released: 2026-09-03
+license: CC0-1.0
 url: "https://github.com/lorenhey/astrolabium"

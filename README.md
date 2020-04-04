@@ -1,84 +1,149 @@
 # ASTROLABIUM
 
-> An astrolabe compresses a surprising amount of astronomy into two rotating pieces of metal.
-
-Reconstrucción geométrica y astronómica del astrolabio planisférico en software. Combina una biblioteca y CLI en Python con un simulador web estático (sin backend ni CDNs externos) que deriva el tímpano, la araña y las efemérides desde proyección estereográfica y astronomía de posición.
-
-- **Sitio web (GitHub Pages):** [https://lorenhey.github.io/astrolabium/](https://lorenhey.github.io/astrolabium/)
-- **Licencia de la obra original:** [CC0 1.0 Universal (Dominio Público)](https://creativecommons.org/publicdomain/zero/1.0/) — ver [`LICENSE`](LICENSE)
+[Español](#español) · [English](#english)
 
 ---
 
-## Simulador web estático
+## Español
 
-El sitio en la raíz del repositorio (`index.html`, `css/style.css`, `js/`) corre íntegramente en el navegador sin dependencias externas:
+Biblioteca y CLI en Python para cálculos de astronomía de posición, proyección estereográfica polar (hemisferio norte y sur) y generación de planos SVG de astrolabios planisféricos (`mater`, `tympan`, `rete` y `rule`). El repositorio incluye además un simulador web estático (`index.html`) completamente offline.
 
-- **Anverso y reverso interactivos:** arrastrá la Araña (*Rete*), la Regla delantera (*Rule*) o la Alhidada trasera directamente sobre el lienzo o ajustalas desde los controles numéricos.
-- **Hemisferio Norte y Hemisferio Sur:** conmutación automática entre proyección desde el Polo Sur Celeste (latitudes positivas) y desde el Polo Norte Celeste (latitudes negativas, incluyendo presets para La Plata, Buenos Aires, Córdoba y Ushuaia).
-- **Efemérides del instante:** Día Juliano (JD), Tiempo Sideral Local (LST), posición solar eclíptica/ecuatorial/horizontal, lectura de altitud y Cuadrado de Sombras (*Umbra Recta* y *Umbra Versa*), y tabla de estrellas visibles del catálogo de 24 estrellas de la Araña.
-- **Exportación vectorial y de datos:** descarga directa de SVG del Tímpano y de la Araña a escala nominal de 200 mm para corte/grabado láser, además de exportación JSON de la sesión.
-- **Temas visuales:** selector `Sistema / Oscuro / Claro` (por defecto `Sistema`, respetando `prefers-color-scheme`) en paletas clásicas blanco/negro sincronizadas entre interfaz y canvas.
+### Módulos
 
----
-
-## Fundamento matemático
-
-La geometría del instrumento surge de la **proyección estereográfica polar** de la esfera celeste sobre el plano ecuatorial:
-
-$$R(\delta) = R_{\text{eq}} \tan\left(\frac{90^\circ \mp \delta}{2}\right)$$
-
-1. **Conformalidad:** los ángulos sobre la esfera se preservan en el plano (los arcos de acimut cortan ortogonalmente al horizonte).
-2. **Preservación de círculos:** todo círculo en la esfera celeste proyecta como un círculo exacto en el plano (salvo los que pasan por el polo de proyección, que proyectan como rectas).
-
----
-
-## Biblioteca y CLI de Python (`astrolabium`)
+- `astrolabium.astronomy`: fecha juliana (JD), tiempo sidéreo medio de Greenwich (GMST) y local (LST), transformaciones entre coordenadas eclípticas, ecuatoriales y horizontales, y longitud eclíptica solar simplificada.
+- `astrolabium.projection`: proyección estereográfica directa e inversa desde el polo sur celeste (latitudes norte) o polo norte celeste (latitudes sur), incluyendo proyección exacta de círculos.
+- `astrolabium.instrument`: geometría de `Tympan` (trópicos, ecuador, horizonte, almucantarates, arcos de acimut) y `Rete` (eclíptica y estrellas).
+- `astrolabium.generators`: exportación vectorial en SVG mediante `svgwrite`.
+- `astrolabium.cli`: interfaz de línea de comandos (`plate`, `rete`, `build`).
 
 ### Instalación
+
+Requiere Python >= 3.9.
 
 ```bash
 git clone https://github.com/lorenhey/astrolabium.git
 cd astrolabium
 python -m venv venv
-source venv/bin/activate  # En Windows (PowerShell): .\venv\Scripts\Activate.ps1
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
 ```
 
-### Uso por línea de comandos
+### Uso
+
+#### CLI
 
 ```bash
-# Generar tímpano para La Plata (-34.92°)
+# Generar tímpano para una latitud (ejemplo: La Plata)
 astrolabium plate --latitude -34.92 --output tympan_laplata.svg
 
-# Generar araña austral con catálogo estelar
-astrolabium rete --hemisphere south --output rete_austral.svg
+# Generar araña para hemisferio sur o norte
+astrolabium rete --hemisphere south --output rete_south.svg
 
-# Construir todas las piezas (mater, tympan, rete y rule)
-astrolabium build --latitude -34.92 --output-dir ./build/laplata/
+# Generar todas las piezas (mater, tympan, rete, rule)
+astrolabium build --latitude -34.92 --output-dir build/laplata
 ```
 
-### Validación numérica contra Astropy
+#### Python
+
+```python
+from astrolabium.projection import StereographicProjector
+from astrolabium.instrument import Tympan
+from astrolabium.generators import SVGGenerator
+
+proj = StereographicProjector(R_eq=100.0, hemisphere="south")
+tympan = Tympan(latitude=-34.92, projector=proj)
+SVGGenerator("tympan.svg", R_eq=100.0).draw_tympan(tympan)
+```
+
+### Pruebas y validación
 
 ```bash
 pytest tests/
 python scripts/validate.py
 ```
 
-En 1 000 fechas aleatorias del siglo XXI contrastadas contra `astropy.time.Time.sidereal_time('mean', 'greenwich')`, el cálculo de GMST presenta un error medio de ~0.0012° y un error máximo menor a 0.003° (frente a la resolución geométrica aproximada de ±0.28° de un astrolabio físico de 200 mm leído a ±0.5 mm).
+`scripts/validate.py` compara el cálculo de GMST contra `astropy.time.Time.sidereal_time('mean', 'greenwich')` sobre 1 000 fechas aleatorias del siglo XXI (error medio ~0.0012°, máximo < 0.003°).
+
+### Documentación
+
+- [docs/mathematics/stereographic_projection.md](docs/mathematics/stereographic_projection.md)
+- [docs/astrolabe/anatomy.md](docs/astrolabe/anatomy.md)
+- [docs/fabrication/laser_cutting.md](docs/fabrication/laser_cutting.md)
+- [examples/precision_experiment.md](examples/precision_experiment.md)
+
+### Licencia
+
+El código y la documentación originales de este repositorio están dedicados al dominio público bajo [CC0 1.0 Universal](LICENSE). Las dependencias de terceros (`numpy`, `scipy`, `astropy`, `svgwrite`, `typer`, `pydantic` y herramientas de desarrollo) conservan sus respectivas licencias.
 
 ---
 
-## Documentación técnica
+## English
 
-- [`docs/mathematics/stereographic_projection.md`](docs/mathematics/stereographic_projection.md): derivación de la proyección estereográfica.
-- [`docs/astrolabe/anatomy.md`](docs/astrolabe/anatomy.md): componentes clásicos del instrumento.
-- [`docs/fabrication/laser_cutting.md`](docs/fabrication/laser_cutting.md): consideraciones de corte y grabado láser.
-- [`examples/precision_experiment.md`](examples/precision_experiment.md): comparación entre error geométrico digital y resolución física.
+Python library and CLI for positional astronomy calculations, polar stereographic projection (Northern and Southern Hemispheres), and SVG plate generation for planispheric astrolabes (`mater`, `tympan`, `rete`, and `rule`). The repository also includes a fully offline static web simulator (`index.html`).
 
----
+### Modules
 
-## Licencia y dominio público
+- `astrolabium.astronomy`: Julian Date (JD), Greenwich Mean Sidereal Time (GMST) and Local Sidereal Time (LST), coordinate transformations between ecliptic, equatorial, and horizontal systems, and simplified solar ecliptic longitude.
+- `astrolabium.projection`: forward and inverse stereographic projection from the South Celestial Pole (northern latitudes) or North Celestial Pole (southern latitudes), including exact circle projection.
+- `astrolabium.instrument`: geometry for `Tympan` (tropics, equator, horizon, almucantars, azimuth arcs) and `Rete` (ecliptic and stars).
+- `astrolabium.generators`: vector SVG export via `svgwrite`.
+- `astrolabium.cli`: command-line interface (`plate`, `rete`, `build`).
 
-Todo el contenido original de este repositorio (código Python, aplicación web estática HTML/CSS/JS, pruebas, scripts y documentación propia) se dedica al dominio público bajo **[CC0 1.0 Universal (CC0-1.0)](https://creativecommons.org/publicdomain/zero/1.0/)**. El texto legal íntegro figura en [`LICENSE`](LICENSE).
+### Installation
 
-Las bibliotecas externas instaladas mediante gestores de paquetes (`numpy`, `scipy`, `astropy`, `svgwrite`, `typer`, `pydantic` y herramientas de desarrollo) **no** forman parte de esta dedicación y conservan sus respectivas licencias originales. La interfaz web no carga scripts, fuentes ni hojas de estilo de terceros por CDN.
+Requires Python >= 3.9.
+
+```bash
+git clone https://github.com/lorenhey/astrolabium.git
+cd astrolabium
+python -m venv venv
+source venv/bin/activate  # Windows PowerShell: .\venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+```
+
+### Usage
+
+#### CLI
+
+```bash
+# Generate a tympan plate for a given latitude (example: La Plata)
+astrolabium plate --latitude -34.92 --output tympan_laplata.svg
+
+# Generate a rete for the southern or northern hemisphere
+astrolabium rete --hemisphere south --output rete_south.svg
+
+# Generate all parts (mater, tympan, rete, rule)
+astrolabium build --latitude -34.92 --output-dir build/laplata
+```
+
+#### Python
+
+```python
+from astrolabium.projection import StereographicProjector
+from astrolabium.instrument import Tympan
+from astrolabium.generators import SVGGenerator
+
+proj = StereographicProjector(R_eq=100.0, hemisphere="south")
+tympan = Tympan(latitude=-34.92, projector=proj)
+SVGGenerator("tympan.svg", R_eq=100.0).draw_tympan(tympan)
+```
+
+### Testing and Validation
+
+```bash
+pytest tests/
+python scripts/validate.py
+```
+
+`scripts/validate.py` compares the GMST computation against `astropy.time.Time.sidereal_time('mean', 'greenwich')` over 1,000 random dates in the 21st century (mean error ~0.0012°, maximum < 0.003°).
+
+### Documentation
+
+- [docs/mathematics/stereographic_projection.md](docs/mathematics/stereographic_projection.md)
+- [docs/astrolabe/anatomy.md](docs/astrolabe/anatomy.md)
+- [docs/fabrication/laser_cutting.md](docs/fabrication/laser_cutting.md)
+- [examples/precision_experiment.md](examples/precision_experiment.md)
+
+### License
+
+The original code and documentation in this repository are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). Third-party dependencies (`numpy`, `scipy`, `astropy`, `svgwrite`, `typer`, `pydantic`, and development tools) retain their respective licenses.

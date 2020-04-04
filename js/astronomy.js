@@ -1,12 +1,12 @@
 /**
- * Astrolabium - Motor de Cálculo Astronómico
+ * Astrolabium - Motor de Cálculo Astronómico / Astronomical Calculation Engine
  *
- * Implementa algoritmos de astronomía clásica y posicional:
- * - Conversión de fechas a Día Juliano (JD)
- * - Tiempo Sideral Medio de Greenwich (GMST) y Tiempo Sideral Local (LST)
- * - Coordenadas del Sol en la eclíptica (longitud, ascensión recta, declinación)
- * - Transformación entre sistemas de coordenadas (Ecuatorial <-> Horizontal)
- * - Catálogo histórico de estrellas brillantes para la Araña (Rete)
+ * Implementa algoritmos de astronomía clásica y posicional / Implements classical positional astronomy algorithms:
+ * - Conversión de fechas a Día Juliano (JD) / Calendar date to Julian Date (JD)
+ * - Tiempo Sideral Medio de Greenwich (GMST) y Local (LST) / Greenwich Mean (GMST) and Local Sidereal Time (LST)
+ * - Coordenadas del Sol en la eclíptica / Solar ecliptic coordinates (longitude, RA, declination)
+ * - Transformación entre sistemas de coordenadas (Ecuatorial <-> Horizontal) / Coordinate conversions
+ * - Catálogo histórico de estrellas brillantes para la Araña (Rete) / Bright-star catalog for the Rete
  */
 
 export const OBLIQUITY_J2000 = 23.4392911; // Grados
@@ -138,30 +138,31 @@ export function equatorialToHorizontal(raDeg, decDeg, lstDeg, latDeg) {
  * para evitar glifos emoji de color en la placa grabada.
  */
 export const ZODIAC_SIGNS = [
-  { name: 'Aries', abbr: 'ARI', startDeg: 0, endDeg: 30, span: '21 Mar – 19 Abr' },
-  { name: 'Tauro', abbr: 'TAU', startDeg: 30, endDeg: 60, span: '20 Abr – 20 May' },
-  { name: 'Géminis', abbr: 'GEM', startDeg: 60, endDeg: 90, span: '21 May – 20 Jun' },
-  { name: 'Cáncer', abbr: 'CNC', startDeg: 90, endDeg: 120, span: '21 Jun – 22 Jul' },
-  { name: 'Leo', abbr: 'LEO', startDeg: 120, endDeg: 150, span: '23 Jul – 22 Ago' },
-  { name: 'Virgo', abbr: 'VIR', startDeg: 150, endDeg: 180, span: '23 Ago – 22 Sep' },
-  { name: 'Libra', abbr: 'LIB', startDeg: 180, endDeg: 210, span: '23 Sep – 22 Oct' },
-  { name: 'Escorpio', abbr: 'SCO', startDeg: 210, endDeg: 240, span: '23 Oct – 21 Nov' },
-  { name: 'Sagitario', abbr: 'SGR', startDeg: 240, endDeg: 270, span: '22 Nov – 21 Dic' },
-  { name: 'Capricornio', abbr: 'CAP', startDeg: 270, endDeg: 300, span: '22 Dic – 19 Ene' },
-  { name: 'Acuario', abbr: 'AQR', startDeg: 300, endDeg: 330, span: '20 Ene – 18 Feb' },
-  { name: 'Piscis', abbr: 'PSC', startDeg: 330, endDeg: 360, span: '19 Feb – 20 Mar' }
+  { name: 'Aries', nameEn: 'Aries', abbr: 'ARI', startDeg: 0, endDeg: 30, span: '21 Mar – 19 Abr' },
+  { name: 'Tauro', nameEn: 'Taurus', abbr: 'TAU', startDeg: 30, endDeg: 60, span: '20 Abr – 20 May' },
+  { name: 'Géminis', nameEn: 'Gemini', abbr: 'GEM', startDeg: 60, endDeg: 90, span: '21 May – 20 Jun' },
+  { name: 'Cáncer', nameEn: 'Cancer', abbr: 'CNC', startDeg: 90, endDeg: 120, span: '21 Jun – 22 Jul' },
+  { name: 'Leo', nameEn: 'Leo', abbr: 'LEO', startDeg: 120, endDeg: 150, span: '23 Jul – 22 Ago' },
+  { name: 'Virgo', nameEn: 'Virgo', abbr: 'VIR', startDeg: 150, endDeg: 180, span: '23 Ago – 22 Sep' },
+  { name: 'Libra', nameEn: 'Libra', abbr: 'LIB', startDeg: 180, endDeg: 210, span: '23 Sep – 22 Oct' },
+  { name: 'Escorpio', nameEn: 'Scorpio', abbr: 'SCO', startDeg: 210, endDeg: 240, span: '23 Oct – 21 Nov' },
+  { name: 'Sagitario', nameEn: 'Sagittarius', abbr: 'SGR', startDeg: 240, endDeg: 270, span: '22 Nov – 21 Dic' },
+  { name: 'Capricornio', nameEn: 'Capricorn', abbr: 'CAP', startDeg: 270, endDeg: 300, span: '22 Dic – 19 Ene' },
+  { name: 'Acuario', nameEn: 'Aquarius', abbr: 'AQR', startDeg: 300, endDeg: 330, span: '20 Ene – 18 Feb' },
+  { name: 'Piscis', nameEn: 'Pisces', abbr: 'PSC', startDeg: 330, endDeg: 360, span: '19 Feb – 20 Mar' }
 ];
 
-export function getZodiacFromLongitude(lonDeg) {
+export function getZodiacFromLongitude(lonDeg, lang = 'es') {
   const norm = ((lonDeg % 360) + 360) % 360;
   const index = Math.floor(norm / 30);
   const sign = ZODIAC_SIGNS[index];
+  const label = lang === 'en' ? sign.nameEn : sign.name;
   const degInSign = norm % 30;
   return {
-    sign: sign.name,
+    sign: label,
     abbr: sign.abbr,
     degInSign: degInSign.toFixed(1),
-    fullText: `${sign.name} ${degInSign.toFixed(1)}°`
+    fullText: `${label} ${degInSign.toFixed(1)}°`
   };
 }
 

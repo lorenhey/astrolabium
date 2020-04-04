@@ -1,12 +1,12 @@
 /**
- * Astrolabium - Modelado Geométrico e Instrumental del Astrolabio
+ * Astrolabium - Modelado Geométrico e Instrumental del Astrolabio / Astrolabe Geometric & Instrument Model
  *
- * Modela las cuatro capas físicas del instrumento:
- * 1. Mater (Madre): Limbo graduado en 360° y 24 horas, trono y anilla de suspensión.
- * 2. Tympan (Tímpano): Placa para una latitud dada con trópicos, ecuador, horizonte,
- *    crepúsculo, almucantarates (círculos de altitud) y arcos de acimut.
- * 3. Rete (Araña): Red celeste calada con la eclíptica zodiacal excéntrica y punteros de estrellas.
- * 4. Rule y Alidade (Regla delantera y Alhidada trasera con pínulas de mira y cuadrado de sombras).
+ * Modela las cuatro capas físicas del instrumento / Models the four physical layers of the instrument:
+ * 1. Mater (Madre): Limbo graduado en 360° y 24 h / Graduated 360° & 24h limb, throne, and suspension ring.
+ * 2. Tympan (Tímpano): Placa de latitud con trópicos, ecuador, horizonte, crepúsculo, almucantarates y acimutes /
+ *    Latitude plate with tropics, equator, horizon, twilight, almucantars, and azimuth arcs.
+ * 3. Rete (Araña): Red celeste con eclíptica zodiacal y punteros estelares / Rotating ecliptic ring and star pointers.
+ * 4. Rule y Alidade (Regla delantera y Alhidada trasera con pínulas y cuadrado de sombras) / Front Rule and back Alidade.
  */
 
 import { StereographicProjector } from './projection.js';

@@ -1,12 +1,12 @@
 /**
- * Astrolabium - Renderizador Gráfico en Canvas y Exportador SVG
+ * Astrolabium - Renderizador Gráfico en Canvas y Exportador SVG / Canvas Renderer & SVG Exporter
  *
- * Trazo geométrico de precisión en estilo plancha grabada clásica:
- * - Modo Claro: tinta negra sobre blanco puro (#ffffff) con línea de fe en rojo carmín.
- * - Modo Oscuro: trazo blanco/grafito claro sobre negro puro (#000000) con línea de fe en bermellón.
- * - Frente: Madre graduada (360° y 24h), Tímpano de latitud, Araña rotatoria y Regla.
- * - Dorso: Cuadrantes de altitud (0°-90°), Cuadrado de Sombras (12 dígitos) y Alhidada.
- * - Exportación vectorial SVG a escala real (diámetro nominal 200 mm) para corte/grabado láser.
+ * Trazo geométrico en estilo plancha grabada clásica / Classic engraved-plate vector rendering:
+ * - Claro / Light: tinta negra sobre blanco (#ffffff) con línea de fe carmín.
+ * - Oscuro / Dark: trazo blanco/grafito claro sobre negro (#000000) con línea de fe bermellón.
+ * - Anverso / Front: Madre (360° y 24h), Tímpano, Araña y Regla / Mater, Tympan, Rete, and Rule.
+ * - Reverso / Back: Cuadrantes de altitud (0°-90°), Cuadrado de Sombras (12 dígitos) y Alhidada / Shadow Square & Alidade.
+ * - Exportación SVG a escala nominal de 200 mm / Parametric 200 mm SVG export for laser cutting.
  */
 
 import { eclipticToEquatorial } from './astronomy.js';

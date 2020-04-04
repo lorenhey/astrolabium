@@ -1,9 +1,15 @@
+"""Exportación vectorial SVG de piezas del astrolabio (mater, tympan, rete, rule).
+
+Vector SVG generation for astrolabe parts (mater, tympan, rete, rule).
+"""
+
 import svgwrite
 import math
 from astrolabium.instrument import Tympan
 from astrolabium.projection import StereographicProjector
 
 class SVGGenerator:
+    """Generador SVG de placas y piezas del astrolabio. / SVG plate and component generator for astrolabes."""
     def __init__(self, filename: str, R_eq: float):
         self.filename = filename
         self.R_eq = R_eq

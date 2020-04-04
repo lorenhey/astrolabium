@@ -21,13 +21,13 @@ def test_get_julian_date():
     assert math.isclose(jd, 2451545.0, abs_tol=1e-5)
     
     # Random date
-    dt2 = datetime(2026, 9, 3, 12, 0, 0, tzinfo=timezone.utc)
+    dt2 = datetime(2022, 9, 3, 12, 0, 0, tzinfo=timezone.utc)
     jd2 = get_julian_date(dt2)
     astro_jd2 = Time(dt2).jd
     assert math.isclose(jd2, astro_jd2, abs_tol=1e-5)
 
 def test_gmst():
-    dt = datetime(2026, 9, 3, 12, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2022, 9, 3, 12, 0, 0, tzinfo=timezone.utc)
     jd = get_julian_date(dt)
     gmst = get_greenwich_mean_sidereal_time(jd)
     
@@ -47,7 +47,7 @@ def test_equatorial_to_horizontal():
     
     # Calculate with our function
     # Needs LST
-    dt = datetime(2026, 9, 3, 0, 0, 0, tzinfo=timezone.utc)
+    dt = datetime(2022, 9, 3, 0, 0, 0, tzinfo=timezone.utc)
     jd = get_julian_date(dt)
     lst = get_local_sidereal_time(jd, lon)
     

@@ -1,8 +1,14 @@
+"""Motor de proyección estereográfica polar para ambos hemisferios.
+
+Polar stereographic projection engine for Northern and Southern Hemispheres.
+"""
+
 import math
 from typing import Tuple, Literal
 
 class StereographicProjector:
     """
+    Proyección estereográfica desde la esfera celeste sobre el plano del astrolabio (hemisferio norte y sur).
     Handles the stereographic projection from the celestial sphere to the astrolabe plane.
     
     A standard planispheric astrolabe uses stereographic projection from one of the poles.
@@ -99,9 +105,9 @@ class StereographicProjector:
         # Careful if the circle encompasses the projection pole.
         # For northern astrolabe, pole is dec = -90.
         if self.hemisphere == 'north' and dec2 <= -90:
-            raise ValueError("Circle passes through or encloses the projection pole (SCP). Projects to line or outside.")
+            raise ValueError("El círculo atraviesa o encierra el polo de proyección (SCP). / Circle passes through or encloses the projection pole (SCP). Projects to line or outside.")
         if self.hemisphere == 'south' and dec1 >= 90:
-            raise ValueError("Circle passes through or encloses the projection pole (NCP). Projects to line or outside.")
+            raise ValueError("El círculo atraviesa o encierra el polo de proyección (NCP). / Circle passes through or encloses the projection pole (NCP). Projects to line or outside.")
             
         r1 = self.dec_to_radius(dec1)
         r2 = self.dec_to_radius(dec2)

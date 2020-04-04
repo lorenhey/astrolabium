@@ -1,3 +1,8 @@
+"""Cálculos de astronomía de posición para ASTROLABIUM.
+
+Positional astronomy calculations for ASTROLABIUM.
+"""
+
 import math
 from datetime import datetime, timezone
 from typing import Tuple
@@ -10,7 +15,7 @@ OBLIQUITY_J2000 = 23.4392911
 
 def get_julian_date(dt: datetime) -> float:
     """
-    Convert datetime to Julian Date.
+    Convierte un objeto datetime a fecha juliana (JD). / Convert datetime to Julian Date.
     """
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
@@ -32,6 +37,7 @@ def get_julian_date(dt: datetime) -> float:
 
 def get_greenwich_mean_sidereal_time(jd: float) -> float:
     """
+    Calcula el Tiempo Sidéreo Medio de Greenwich (GMST) en grados para una fecha juliana.
     Calculate Greenwich Mean Sidereal Time (GMST) in degrees for a given Julian Date.
     """
     T = (jd - 2451545.0) / 36525.0
@@ -41,8 +47,8 @@ def get_greenwich_mean_sidereal_time(jd: float) -> float:
 
 def get_local_sidereal_time(jd: float, longitude: float) -> float:
     """
-    Calculate Local Sidereal Time (LST) in degrees.
-    Longitude is positive East.
+    Calcula el Tiempo Sidéreo Local (LST) en grados (longitud Este positiva).
+    Calculate Local Sidereal Time (LST) in degrees (longitude positive East).
     """
     gmst = get_greenwich_mean_sidereal_time(jd)
     lst = (gmst + longitude) % 360.0
@@ -50,6 +56,7 @@ def get_local_sidereal_time(jd: float, longitude: float) -> float:
 
 def equatorial_to_horizontal(ra: float, dec: float, lst: float, lat: float) -> Tuple[float, float]:
     """
+    Convierte coordenadas ecuatoriales (RA, Dec) a horizontales (altitud, acimut) en grados.
     Convert equatorial coordinates to horizontal coordinates.
     All inputs and outputs in degrees.
     ra: Right Ascension
@@ -82,6 +89,7 @@ def equatorial_to_horizontal(ra: float, dec: float, lst: float, lat: float) -> T
 
 def ecliptic_to_equatorial(lon: float, lat: float = 0.0, obliquity: float = OBLIQUITY_J2000) -> Tuple[float, float]:
     """
+    Convierte coordenadas eclípticas a ecuatoriales (RA, Dec) en grados.
     Convert ecliptic coordinates to equatorial coordinates.
     All inputs and outputs in degrees.
     lon: Ecliptic Longitude
@@ -108,6 +116,7 @@ def ecliptic_to_equatorial(lon: float, lat: float = 0.0, obliquity: float = OBLI
 
 def simplified_solar_position(jd: float) -> float:
     """
+    Calcula la longitud eclíptica aparente simplificada del Sol (0-360°) para una fecha juliana.
     Calculate the simplified apparent ecliptic longitude of the Sun for a given Julian Date.
     This is suitable for historical astrolabe models (which are inherently approximate).
     Returns longitude in degrees (0-360).

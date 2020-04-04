@@ -145,13 +145,15 @@ a:hover {
   min-width: 0;
 }
 
-/* Selector de tema: Sistema / Oscuro / Claro */
-.theme-switch {
+/* Selector de tema e idioma / Theme & language switches */
+.theme-switch,
+.lang-switch {
   display: inline-flex;
   border: 1px solid var(--border-strong);
 }
 
-.theme-btn {
+.theme-btn,
+.lang-btn {
   appearance: none;
   background: var(--bg-control);
   color: var(--fg);
@@ -164,18 +166,26 @@ a:hover {
   line-height: 1.2;
 }
 
-.theme-btn:last-child {
+.theme-btn:last-child,
+.lang-btn:last-child {
   border-right: none;
 }
 
-.theme-btn:hover {
+.theme-btn:hover,
+.lang-btn:hover {
   background: var(--bg-hover);
 }
 
-.theme-btn.active {
+.theme-btn.active,
+.lang-btn.active {
   background: var(--accent-bg);
   color: var(--accent-fg);
   font-weight: 700;
+}
+
+:root:not([data-lang="en"]) [data-lang-block="en"],
+:root[data-lang="en"] [data-lang-block="es"] {
+  display: none;
 }
 
 /* ==========================================================================
@@ -486,6 +496,7 @@ input[type="range"] {
 .select-field:focus,
 .btn:focus-visible,
 .theme-btn:focus-visible,
+.lang-btn:focus-visible,
 .face-btn:focus-visible,
 .nav-tab-btn:focus-visible {
   outline: 2px solid var(--border-strong);

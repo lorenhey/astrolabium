@@ -1,10 +1,11 @@
 /**
- * Astrolabium - Motor de Proyección Estereográfica
- * 
- * Implementa la proyección conforme de la esfera celeste sobre el plano del ecuador:
- * - Astrolabio Septentrional: proyección desde el Polo Sur Celeste (SCP). El centro es el Polo Norte Celeste (NCP).
- * - Astrolabio Austral: proyección desde el Polo Norte Celeste (NCP). El centro es el Polo Sur Celeste (SCP).
- * - Preservación de círculos: traslada círculos sobre la esfera a círculos exactos en el plano.
+ * Astrolabium - Motor de Proyección Estereográfica / Stereographic Projection Engine
+ *
+ * Implementa la proyección conforme de la esfera celeste sobre el plano ecuatorial /
+ * Implements conformal polar stereographic projection onto the equatorial plane:
+ * - Astrolabio septentrional / Northern astrolabe: proyección desde SCP, centro en NCP.
+ * - Astrolabio austral / Southern astrolabe: proyección desde NCP, centro en SCP.
+ * - Preservación circular / Circle preservation: círculos esféricos proyectan en círculos exactos.
  */
 
 export class StereographicProjector {
@@ -85,10 +86,10 @@ export class StereographicProjector {
 
     // Verificar si el círculo encierra el polo de proyección
     if (this.hemisphere === 'north' && dec2 <= -90.0) {
-      throw new Error("El círculo contiene el polo sur celeste de proyección.");
+      throw new Error("El círculo contiene el polo sur celeste de proyección. / Circle encloses the South Celestial Pole of projection.");
     }
     if (this.hemisphere === 'south' && dec1 >= 90.0) {
-      throw new Error("El círculo contiene el polo norte celeste de proyección.");
+      throw new Error("El círculo contiene el polo norte celeste de proyección. / Circle encloses the North Celestial Pole of projection.");
     }
 
     const r1 = this.decToRadius(dec1);

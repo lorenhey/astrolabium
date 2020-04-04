@@ -1,10 +1,4 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "Si utilizás este software, citalo de la siguiente manera. / If you use this software, please cite it as below."
 authors:
-  - family-names: "Loren"
-    given-names: ""
-title: "ASTROLABIUM: Astronomy, geometry and the astrolabe reconstructed in software"
-version: 1.0.0
-date-released: 2026-09-03
-license: CC0-1.0
-url: "https://github.com/lorenhey/astrolabium"
+  - name: "astrolabium contributors"

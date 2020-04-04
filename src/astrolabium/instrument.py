@@ -1,3 +1,8 @@
+"""Modelado geométrico de los componentes del astrolabio (Tympan, Star, Rete).
+
+Geometric modeling of astrolabe components (Tympan, Star, Rete).
+"""
+
 import math
 from typing import List, Tuple, Literal
 from astrolabium.projection import StereographicProjector
@@ -12,7 +17,7 @@ class Tympan:
         self.meridian_ra_north = 270.0
         
     def get_equator(self) -> float:
-        """Returns radius of the equator."""
+        """Devuelve el radio del ecuador proyectado. / Returns radius of the equator."""
         return self.projector.dec_to_radius(0.0)
         
     def get_tropic_of_cancer(self, obliquity: float = 23.439) -> float:
@@ -23,6 +28,7 @@ class Tympan:
         
     def get_almucantar(self, altitude: float) -> Tuple[float, float, float]:
         """
+        Devuelve (x_center, y_center, radius) del almucantarate para una altura dada.
         Returns (x_center, y_center, radius) of the almucantar circle for a given altitude.
         """
         # The center of the small circle is the Zenith
@@ -63,6 +69,7 @@ class Tympan:
 
     def get_azimuth_circle(self, azimuth: float) -> Tuple[float, float, float]:
         """
+        Devuelve (x_center, y_center, radius) del círculo de acimut (0° Norte, 90° Este).
         Returns (x_center, y_center, radius) of the azimuth circle.
         Azimuth is measured from North (0) towards East (90).
         """
@@ -118,6 +125,7 @@ class Rete:
         
     def get_ecliptic_circle(self) -> Tuple[float, float, float]:
         """
+        Devuelve (x_center, y_center, radius) de la eclíptica proyectada.
         Returns (x_center, y_center, radius) of the projected ecliptic.
         The ecliptic is a great circle (angular_radius = 90).
         Its pole is at RA = 270 (18h), Dec = 90 - obliquity (North Ecliptic Pole)
@@ -134,6 +142,7 @@ class Rete:
         
     def get_projected_stars(self) -> List[Tuple[str, float, float, float]]:
         """
+        Devuelve una lista de (name, x, y, magnitude) para todas las estrellas proyectadas.
         Returns a list of (name, x, y, magnitude) for all stars.
         """
         projected = []

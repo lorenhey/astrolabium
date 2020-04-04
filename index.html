@@ -1,21 +1,26 @@
 <!DOCTYPE html>
-<html lang="es" data-theme-pref="system" data-theme="light">
+<html lang="es" data-lang="es" data-theme-pref="system" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ASTROLABIUM — Astrolabio Planisférico y Efemérides</title>
-  <meta name="description" content="Reconstrucción geométrica y astronómica del astrolabio planisférico: proyección estereográfica para ambos hemisferios, efemérides solares y estelares, y exportación SVG para corte láser.">
+  <meta name="description" content="Reconstrucción geométrica y astronómica del astrolabio planisférico: proyección estereográfica para ambos hemisferios, efemérides solares y estelares, y exportación SVG para corte láser. / Geometric and astronomical reconstruction of the planispheric astrolabe: stereographic projection for both hemispheres, solar and stellar ephemerides, and SVG export for laser cutting.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23ffffff' stroke='%23000000' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='7' fill='none' stroke='%23000000' stroke-width='1.5'/%3E%3Cline x1='16' y1='3' x2='16' y2='29' stroke='%23000000' stroke-width='1.2'/%3E%3Cline x1='3' y1='16' x2='29' y2='16' stroke='%23000000' stroke-width='1.2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23a61c1c'/%3E%3C/svg%3E">
   <script>
     (function () {
       var pref = 'system';
+      var lang = 'es';
       try {
         var saved = localStorage.getItem('astrolabium-theme');
         if (saved === 'system' || saved === 'dark' || saved === 'light') pref = saved;
+        var savedLang = localStorage.getItem('astrolabium-lang');
+        if (savedLang === 'es' || savedLang === 'en') lang = savedLang;
       } catch (e) {}
       var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.themePref = pref;
       document.documentElement.dataset.theme = pref === 'system' ? (dark ? 'dark' : 'light') : pref;
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
     })();
   </script>
   <link rel="stylesheet" href="css/style.css">
@@ -25,39 +30,44 @@
   <header class="site-header">
     <div class="site-identity">
       <h1>ASTROLABIUM</h1>
-      <p class="site-tagline">Astrolabio planisférico, proyección estereográfica y efemérides de posición</p>
+      <p class="site-tagline" data-i18n="tagline">Astrolabio planisférico, proyección estereográfica y efemérides de posición</p>
     </div>
 
     <div class="header-tools">
       <label class="tool-label" for="select-city">
-        <span>Observatorio:</span>
+        <span data-i18n="observatoryLabel">Observatorio:</span>
         <select class="select-field" id="select-city">
-          <option value="la-plata">La Plata, Arg (-34.92°, -57.95°)</option>
-          <option value="buenos-aires">Buenos Aires, Arg (-34.60°, -58.38°)</option>
-          <option value="cordoba">Córdoba, Arg — Obs. Histórico (-31.42°, -64.19°)</option>
-          <option value="ushuaia">Ushuaia, Arg (-54.80°, -68.30°)</option>
-          <option value="toledo">Toledo — Tablas Alfonsíes (+39.86°, -4.02°)</option>
-          <option value="greenwich">Greenwich — Meridiano Cero (+51.48°, 0.00°)</option>
-          <option value="baghdad">Bagdad — Casa de la Sabiduría (+33.31°, +44.36°)</option>
-          <option value="alexandria">Alejandría — Ptolomeo (+31.20°, +29.92°)</option>
-          <option value="paris">París — Observatorio (+48.86°, +2.35°)</option>
+          <option value="la-plata" data-i18n="cityLaPlata">La Plata, Arg (-34.92°, -57.95°)</option>
+          <option value="buenos-aires" data-i18n="cityBuenosAires">Buenos Aires, Arg (-34.60°, -58.38°)</option>
+          <option value="cordoba" data-i18n="cityCordoba">Córdoba, Arg — Obs. Histórico (-31.42°, -64.19°)</option>
+          <option value="ushuaia" data-i18n="cityUshuaia">Ushuaia, Arg (-54.80°, -68.30°)</option>
+          <option value="toledo" data-i18n="cityToledo">Toledo — Tablas Alfonsíes (+39.86°, -4.02°)</option>
+          <option value="greenwich" data-i18n="cityGreenwich">Greenwich — Meridiano Cero (+51.48°, 0.00°)</option>
+          <option value="baghdad" data-i18n="cityBaghdad">Bagdad — Casa de la Sabiduría (+33.31°, +44.36°)</option>
+          <option value="alexandria" data-i18n="cityAlexandria">Alejandría — Ptolomeo (+31.20°, +29.92°)</option>
+          <option value="paris" data-i18n="cityParis">París — Observatorio (+48.86°, +2.35°)</option>
         </select>
       </label>
 
-      <div class="theme-switch" role="group" aria-label="Tema visual">
-        <button type="button" class="theme-btn active" data-theme-choice="system" aria-pressed="true">Sistema</button>
-        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Oscuro</button>
-        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Claro</button>
+      <div class="theme-switch" role="group" aria-label="Tema visual" data-i18n-aria="themeGroupAria">
+        <button type="button" class="theme-btn active" data-theme-choice="system" aria-pressed="true" data-i18n="themeSystem">Sistema</button>
+        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" data-i18n="themeDark">Oscuro</button>
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" data-i18n="themeLight">Claro</button>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria="langGroupAria">
+        <button type="button" class="lang-btn active" data-lang-choice="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </header>
 
-  <nav class="site-nav" role="tablist" aria-label="Secciones">
-    <button type="button" class="nav-tab-btn active" role="tab" aria-selected="true" data-target="tab-simulador">Simulador</button>
-    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-misiones">Operaciones clásicas</button>
-    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-teoria">Proyección estereográfica</button>
-    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-fabricacion">Corte láser (SVG)</button>
-    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-python">Biblioteca Python</button>
+  <nav class="site-nav" role="tablist" aria-label="Secciones" data-i18n-aria="navAria">
+    <button type="button" class="nav-tab-btn active" role="tab" aria-selected="true" data-target="tab-simulador" data-i18n="tabSimulator">Simulador</button>
+    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-misiones" data-i18n="tabMissions">Operaciones clásicas</button>
+    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-teoria" data-i18n="tabTheory">Proyección estereográfica</button>
+    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-fabricacion" data-i18n="tabFabrication">Corte láser (SVG)</button>
+    <button type="button" class="nav-tab-btn" role="tab" aria-selected="false" data-target="tab-python" data-i18n="tabPython">Biblioteca Python</button>
   </nav>
 
   <main class="site-main">
@@ -69,9 +79,9 @@
         <!-- Columna izquierda: Plancha del instrumento -->
         <div class="instrument-column">
           <div class="instrument-toolbar">
-            <div class="face-toggle" role="group" aria-label="Cara del astrolabio">
-              <button type="button" class="face-btn active" id="btn-view-front" aria-pressed="true">Anverso (Araña / Tímpano)</button>
-              <button type="button" class="face-btn" id="btn-view-back" aria-pressed="false">Reverso (Alhidada / Sombras)</button>
+            <div class="face-toggle" role="group" aria-label="Cara del astrolabio" data-i18n-aria="faceGroupAria">
+              <button type="button" class="face-btn active" id="btn-view-front" aria-pressed="true" data-i18n="viewFront">Anverso (Araña / Tímpano)</button>
+              <button type="button" class="face-btn" id="btn-view-back" aria-pressed="false" data-i18n="viewBack">Reverso (Alhidada / Sombras)</button>
             </div>
             <div class="instrument-readout">
               <span id="readout-plate">φ -34.92°</span>
@@ -81,22 +91,22 @@
           </div>
 
           <div class="canvas-frame">
-            <canvas id="astrolabe-canvas" aria-label="Astrolabio planisférico interactivo: arrastrá para rotar la Araña, la Regla o la Alhidada"></canvas>
+            <canvas id="astrolabe-canvas" aria-label="Astrolabio planisférico interactivo: arrastrá para rotar la Araña, la Regla o la Alhidada" data-i18n-aria="canvasAria"></canvas>
           </div>
 
           <div class="instrument-caption">
             <div class="legend-line">
-              <span class="legend-entry"><span class="swatch"></span> Horizonte y eclíptica</span>
-              <span class="legend-entry"><span class="swatch swatch-dashed"></span> Trópico interior</span>
-              <span class="legend-entry"><span class="swatch swatch-thin"></span> Almucantarates (5°) y acimutes (15°)</span>
-              <span class="legend-entry"><span class="swatch swatch-fiducial"></span> Línea de fe y Sol (☉)</span>
+              <span class="legend-entry"><span class="swatch"></span> <span data-i18n="legendHorizon">Horizonte y eclíptica</span></span>
+              <span class="legend-entry"><span class="swatch swatch-dashed"></span> <span data-i18n="legendInnerTropic">Trópico interior</span></span>
+              <span class="legend-entry"><span class="swatch swatch-thin"></span> <span data-i18n="legendAlmucantars">Almucantarates (5°) y acimutes (15°)</span></span>
+              <span class="legend-entry"><span class="swatch swatch-fiducial"></span> <span data-i18n="legendFiducial">Línea de fe y Sol (☉)</span></span>
             </div>
 
             <div class="export-bar">
-              <span class="export-label">Exportar placa actual:</span>
-              <button type="button" class="btn" data-export="tympan">SVG Tímpano</button>
-              <button type="button" class="btn" data-export="rete">SVG Araña</button>
-              <button type="button" class="btn" data-export="json">Sesión JSON</button>
+              <span class="export-label" data-i18n="exportLabel">Exportar placa actual:</span>
+              <button type="button" class="btn" data-export="tympan" data-i18n="exportTympan">SVG Tímpano</button>
+              <button type="button" class="btn" data-export="rete" data-i18n="exportRete">SVG Araña</button>
+              <button type="button" class="btn" data-export="json" data-i18n="exportJson">Sesión JSON</button>
             </div>
           </div>
         </div>
@@ -105,55 +115,55 @@
         <div class="notebook-column">
 
           <fieldset class="control-box">
-            <legend>Ubicación y tiempo de observación</legend>
+            <legend data-i18n="legendLocationTime">Ubicación y tiempo de observación</legend>
 
             <div class="field-row">
               <label class="field-label" for="input-lat">
-                <span>Latitud geográfica (φ, grados)</span>
-                <span class="field-val">-89.5° a +89.5°</span>
+                <span data-i18n="labelLat">Latitud geográfica (φ, grados)</span>
+                <span class="field-val" data-i18n="latRange">-89.5° a +89.5°</span>
               </label>
               <div class="slider-with-num">
-                <input type="range" id="slider-lat" min="-75" max="75" step="0.5" value="-34.92" aria-label="Control deslizante de latitud">
+                <input type="range" id="slider-lat" min="-75" max="75" step="0.5" value="-34.92" aria-label="Control deslizante de latitud" data-i18n-aria="latSliderAria">
                 <input type="number" id="input-lat" class="input-field input-lat-num" min="-89.5" max="89.5" step="0.01" value="-34.92">
               </div>
             </div>
 
             <div class="field-row">
               <label class="field-label" for="input-lon">
-                <span>Longitud geográfica (λ, Este positivo)</span>
+                <span data-i18n="labelLon">Longitud geográfica (λ, Este positivo)</span>
               </label>
               <input type="number" id="input-lon" class="input-field" min="-180" max="180" step="0.01" value="-57.95">
             </div>
 
             <div class="field-row inline-pair">
               <div>
-                <label class="field-label" for="input-date"><span>Fecha civil</span></label>
+                <label class="field-label" for="input-date"><span data-i18n="labelDate">Fecha civil</span></label>
                 <input type="date" id="input-date" class="input-field">
               </div>
               <div>
-                <label class="field-label" for="input-time"><span>Hora local</span></label>
+                <label class="field-label" for="input-time"><span data-i18n="labelTime">Hora local</span></label>
                 <input type="time" id="input-time" class="input-field">
               </div>
             </div>
 
             <div class="field-row btn-row">
-              <button type="button" class="btn" id="btn-now">Ahora</button>
+              <button type="button" class="btn" id="btn-now" data-i18n="btnNow">Ahora</button>
               <button type="button" class="btn" id="btn-step-hour">+1 h</button>
-              <select class="select-field" id="select-anim-speed" aria-label="Velocidad de rotación diurna">
-                <option value="60">1 s = 1 min (60×)</option>
-                <option value="3600" selected>1 s = 1 hora (3600×)</option>
-                <option value="86400">1 s = 1 día (86400×)</option>
+              <select class="select-field" id="select-anim-speed" aria-label="Velocidad de rotación diurna" data-i18n-aria="animSpeedAria">
+                <option value="60" data-i18n="speedMin">1 s = 1 min (60×)</option>
+                <option value="3600" selected data-i18n="speedHour">1 s = 1 hora (3600×)</option>
+                <option value="86400" data-i18n="speedDay">1 s = 1 día (86400×)</option>
               </select>
               <button type="button" class="btn btn-solid" id="btn-play-pause" aria-pressed="false">Iniciar rotación diurna</button>
             </div>
           </fieldset>
 
           <fieldset class="control-box">
-            <legend>Rotación manual y capas</legend>
+            <legend data-i18n="legendManualLayers">Rotación manual y capas</legend>
 
             <div class="field-row">
               <label class="field-label" for="slider-rete">
-                <span>Araña (Rete)</span>
+                <span data-i18n="labelRete">Araña (Rete)</span>
                 <span class="field-val" id="val-rete">0°</span>
               </label>
               <input type="range" id="slider-rete" min="0" max="360" step="1" value="0">
@@ -161,7 +171,7 @@
 
             <div class="field-row">
               <label class="field-label" for="slider-rule">
-                <span>Regla delantera (Rule)</span>
+                <span data-i18n="labelRule">Regla delantera (Rule)</span>
                 <span class="field-val" id="val-rule">90°</span>
               </label>
               <input type="range" id="slider-rule" min="0" max="360" step="1" value="90">
@@ -169,28 +179,28 @@
 
             <div class="field-row">
               <label class="field-label" for="slider-alidade">
-                <span>Alhidada trasera</span>
+                <span data-i18n="labelAlidade">Alhidada trasera</span>
                 <span class="field-val" id="val-alidade">45°</span>
               </label>
               <input type="range" id="slider-alidade" min="0" max="360" step="1" value="45">
             </div>
 
             <div class="field-row">
-              <button type="button" class="btn" id="btn-sync-lst">Sincronizar Araña con LST</button>
+              <button type="button" class="btn" id="btn-sync-lst" data-i18n="btnSyncLst">Sincronizar Araña con LST</button>
             </div>
 
             <div class="layer-checks">
-              <label><input type="checkbox" id="toggle-almucantars" checked> Almucantarates</label>
-              <label><input type="checkbox" id="toggle-azimuths" checked> Arcos de acimut</label>
-              <label><input type="checkbox" id="toggle-star-labels" checked> Nombres de estrellas</label>
-              <label><input type="checkbox" id="toggle-sun" checked> Posición del Sol (☉)</label>
+              <label><input type="checkbox" id="toggle-almucantars" checked> <span data-i18n="layerAlmucantars">Almucantarates</span></label>
+              <label><input type="checkbox" id="toggle-azimuths" checked> <span data-i18n="layerAzimuths">Arcos de acimut</span></label>
+              <label><input type="checkbox" id="toggle-star-labels" checked> <span data-i18n="layerStarLabels">Nombres de estrellas</span></label>
+              <label><input type="checkbox" id="toggle-sun" checked> <span data-i18n="layerSun">Posición del Sol (☉)</span></label>
             </div>
           </fieldset>
 
-          <section class="table-section" aria-label="Efemérides solares y lecturas">
+          <section class="table-section" aria-label="Efemérides solares y lecturas" data-i18n-aria="ephemSectionAria">
             <div class="table-heading">
-              <h2>Efemérides del instante</h2>
-              <span class="table-meta">Modelo geométrico (J2000)</span>
+              <h2 data-i18n="ephemHeading">Efemérides del instante</h2>
+              <span class="table-meta" data-i18n="ephemMeta">Modelo geométrico (J2000)</span>
             </div>
             <table class="ephem-table">
               <tbody id="ephem-table-body"></tbody>
@@ -198,20 +208,20 @@
             </table>
           </section>
 
-          <section class="table-section" aria-label="Estrellas visibles sobre el horizonte">
+          <section class="table-section" aria-label="Estrellas visibles sobre el horizonte" data-i18n-aria="starsSectionAria">
             <div class="table-heading">
-              <h2>Estrellas visibles (Altitud &gt; 0°)</h2>
+              <h2 data-i18n="starsHeading">Estrellas visibles (Altitud &gt; 0°)</h2>
               <span class="table-meta" id="stars-count-label">0 / 24</span>
             </div>
             <div class="table-scroll">
               <table class="ephem-table">
                 <thead>
                   <tr>
-                    <th scope="col">Estrella</th>
-                    <th scope="col">Const.</th>
-                    <th scope="col" class="num">Alt.</th>
-                    <th scope="col" class="num">Acimut</th>
-                    <th scope="col" class="num">Mag.</th>
+                    <th scope="col" data-i18n="colStar">Estrella</th>
+                    <th scope="col" data-i18n="colConst">Const.</th>
+                    <th scope="col" class="num" data-i18n="colAlt">Alt.</th>
+                    <th scope="col" class="num" data-i18n="colAz">Acimut</th>
+                    <th scope="col" class="num" data-i18n="colMag">Mag.</th>
                   </tr>
                 </thead>
                 <tbody id="visible-stars-table"></tbody>
@@ -223,45 +233,72 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 2: OPERACIONES CLÁSICAS -->
+    <!-- SECCIÓN 2: OPERACIONES CLÁSICAS / CLASSICAL OPERATIONS -->
     <section class="tab-pane" id="tab-misiones" role="tabpanel">
       <article class="article-col">
-        <h2>Operaciones clásicas con el astrolabio</h2>
-        <p>
-          Antes de la difusión del reloj de péndulo y de los instrumentos ópticos con micrómetro, el astrolabio planisférico permitía resolver problemas de astronomía esférica de manera gráfica mediante rotación de piezas graduadas, sin calcular funciones trigonométricas en papel.
-        </p>
+        <div data-lang-block="es">
+          <h2>Operaciones clásicas con el astrolabio</h2>
+          <p>
+            Antes de la difusión del reloj de péndulo y de los instrumentos ópticos con micrómetro, el astrolabio planisférico permitía resolver problemas de astronomía esférica de manera gráfica mediante rotación de piezas graduadas, sin calcular funciones trigonométricas en papel.
+          </p>
+        </div>
+        <div data-lang-block="en">
+          <h2>Classical Astrolabe Operations</h2>
+          <p>
+            Before the spread of pendulum clocks and optical micrometer instruments, the planispheric astrolabe solved spherical astronomy problems graphically by rotating graduated parts, without evaluating trigonometric functions on paper.
+          </p>
+        </div>
 
         <div class="mission-picker">
-          <label for="mission-select">Caso práctico guiado:</label>
+          <label for="mission-select" data-i18n="missionPickerLabel">Caso práctico guiado:</label>
           <select class="select-field" id="mission-select">
-            <option value="night-time">1. Determinar la hora nocturna midiendo la altura de Vega</option>
-            <option value="solar-noon">2. Determinar el mediodía solar verdadero y la altura máxima</option>
-            <option value="tower-height">3. Estimar la altura de una torre mediante el Cuadrado de Sombras</option>
+            <option value="night-time" data-i18n="missionNightTime">1. Determinar la hora nocturna midiendo la altura de Vega</option>
+            <option value="solar-noon" data-i18n="missionSolarNoon">2. Determinar el mediodía solar verdadero y la altura máxima</option>
+            <option value="tower-height" data-i18n="missionTowerHeight">3. Estimar la altura de una torre mediante el Cuadrado de Sombras</option>
           </select>
         </div>
 
         <div id="mission-card"></div>
 
-        <h3>Las cuatro operaciones fundamentales</h3>
-        <dl>
-          <dt>Conversión entre coordenadas horizontales y ecuatoriales</dt>
-          <dd>Colocar un puntero estelar de la Araña sobre una pareja de altitud y acimut del Tímpano fija el ángulo horario local del cielo entero en ese instante.</dd>
+        <div data-lang-block="es">
+          <h3>Las cuatro operaciones fundamentales</h3>
+          <dl>
+            <dt>Conversión entre coordenadas horizontales y ecuatoriales</dt>
+            <dd>Colocar un puntero estelar de la Araña sobre una pareja de altitud y acimut del Tímpano fija el ángulo horario local del cielo entero en ese instante.</dd>
 
-          <dt>Cálculo del orto y el ocaso</dt>
-          <dd>Al rotar el grado eclíptico del Sol hasta cortar el horizonte oriental u occidental, la Regla señala en el limbo las horas aproximadas de salida y puesta del Sol.</dd>
+            <dt>Cálculo del orto y el ocaso</dt>
+            <dd>Al rotar el grado eclíptico del Sol hasta cortar el horizonte oriental u occidental, la Regla señala en el limbo las horas aproximadas de salida y puesta del Sol.</dd>
 
-          <dt>Medición de altura con la Alhidada</dt>
-          <dd>Suspendiendo el instrumento por la anilla, las dos pínulas de la alhidada permiten visar una estrella o proyectar un haz solar de la pínula superior sobre la inferior sin mirar directamente al Sol.</dd>
+            <dt>Medición de altura con la Alhidada</dt>
+            <dd>Suspendiendo el instrumento por la anilla, las dos pínulas de la alhidada permiten visar una estrella o proyectar un haz solar de la pínula superior sobre la inferior sin mirar directamente al Sol.</dd>
 
-          <dt>Topografía con el Cuadrado de Sombras</dt>
-          <dd>La escala de 12 dígitos (<em>Umbra Recta</em> y <em>Umbra Versa</em>) convierte directamente el ángulo de elevación en razones trigonométricas 12·tan(h) o 12·cot(h) para estimar alturas y distancias.</dd>
-        </dl>
+            <dt>Topografía con el Cuadrado de Sombras</dt>
+            <dd>La escala de 12 dígitos (<em>Umbra Recta</em> y <em>Umbra Versa</em>) convierte directamente el ángulo de elevación en razones trigonométricas 12·tan(h) o 12·cot(h) para estimar alturas y distancias.</dd>
+          </dl>
+        </div>
+        <div data-lang-block="en">
+          <h3>The Four Fundamental Operations</h3>
+          <dl>
+            <dt>Converting between horizontal and equatorial coordinates</dt>
+            <dd>Placing a star pointer of the Rete on an altitude and azimuth pair of the Tympan fixes the local hour angle of the entire sky at that instant.</dd>
+
+            <dt>Finding sunrise and sunset</dt>
+            <dd>Rotating the Sun's ecliptic degree onto the eastern or western horizon lets the Rule indicate approximate sunrise and sunset times on the limb.</dd>
+
+            <dt>Measuring altitude with the Alidade</dt>
+            <dd>Suspending the instrument by its ring, the two sights of the alidade allow sighting a star or projecting a solar beam from the upper pinhole onto the lower one without looking directly at the Sun.</dd>
+
+            <dt>Surveying with the Shadow Square</dt>
+            <dd>The 12-digit scale (<em>Umbra Recta</em> and <em>Umbra Versa</em>) directly converts elevation angles into trigonometric ratios 12·tan(h) or 12·cot(h) for estimating heights and distances.</dd>
+          </dl>
+        </div>
       </article>
     </section>
 
     <!-- SECCIÓN 3: PROYECCIÓN ESTEREOGRÁFICA -->
     <section class="tab-pane" id="tab-teoria" role="tabpanel">
       <article class="article-col">
+        <div data-lang-block="es">
         <h2>Proyección estereográfica y geometría del astrolabio</h2>
         <p>
           El astrolabio planisférico se basa en la <strong>proyección estereográfica polar</strong> de la esfera celeste sobre el plano del ecuador, formulada en la astronomía helenística y sistematizada por Claudio Ptolomeo en el <em>Planisphaerium</em>.
@@ -320,12 +357,74 @@
           <span>, &nbsp;&nbsp; <var>r</var><sub>centro</sub> =</span>
           <span class="frac"><span class="frac-num"><var>R</var>(<var>δ</var><sub>1</sub>) + <var>R</var>(<var>δ</var><sub>2</sub>)</span><span class="frac-den">2</span></span>
         </div>
+        </div>
+        <div data-lang-block="en">
+          <h2>Stereographic Projection and Astrolabe Geometry</h2>
+          <p>
+            The planispheric astrolabe rests on the <strong>polar stereographic projection</strong> of the celestial sphere onto the equatorial plane, formulated in Hellenistic astronomy and systematized by Claudius Ptolemy in the <em>Planisphaerium</em>.
+          </p>
+
+          <h3>1. Radial Equation (Northern Astrolabe)</h3>
+          <p>
+            For Northern Hemisphere observers, the projection focus lies at the South Celestial Pole (<var>δ</var> = −90°). A celestial body with declination <var>δ</var> projects to a radial distance <var>R</var>(<var>δ</var>) from the center of the plate (North Celestial Pole):
+          </p>
+          <div class="math-eq" role="math" aria-label="R(delta) = R_eq * tan((90° - delta) / 2)">
+            <span><var>R</var>(<var>δ</var>) = <var>R</var><sub>eq</sub> · tan</span>
+            <span>(</span>
+            <span class="frac"><span class="frac-num">90° − <var>δ</var></span><span class="frac-den">2</span></span>
+            <span>)</span>
+          </div>
+          <ul>
+            <li><strong>North Celestial Pole (<var>δ</var> = +90°):</strong> <var>R</var>(+90°) = 0 (central pin of the instrument).</li>
+            <li><strong>Celestial Equator (<var>δ</var> = 0°):</strong> <var>R</var>(0°) = <var>R</var><sub>eq</sub>.</li>
+            <li><strong>Tropic of Cancer (<var>δ</var> = +23.44°):</strong> <var>R</var> ≈ 0.656 · <var>R</var><sub>eq</sub>.</li>
+            <li><strong>Tropic of Capricorn (<var>δ</var> = −23.44°):</strong> <var>R</var> ≈ 1.524 · <var>R</var><sub>eq</sub> (outer boundary of the tympan).</li>
+          </ul>
+
+          <h3>2. Southern Astrolabe (<var>φ</var> &lt; 0)</h3>
+          <p>
+            At southern latitudes (such as La Plata, Buenos Aires, Córdoba, or Ushuaia), the North Celestial Pole stays below the horizon. To keep a compact and legible plate, ASTROLABIUM automatically switches to projecting from the North Celestial Pole onto the equatorial plane, placing the South Celestial Pole at the center of the instrument:
+          </p>
+          <div class="math-eq" role="math" aria-label="R(delta) = R_eq * tan((90° + delta) / 2)">
+            <span><var>R</var>(<var>δ</var>) = <var>R</var><sub>eq</sub> · tan</span>
+            <span>(</span>
+            <span class="frac"><span class="frac-num">90° + <var>δ</var></span><span class="frac-den">2</span></span>
+            <span>)</span>
+          </div>
+          <p>
+            Under this convention, the outer rim of the plate corresponds to the Tropic of Cancer (<var>δ</var> = +23.44°), and the increasing direction of right ascension is reversed to remain consistent with apparent East–West motion viewed from the Southern Hemisphere.
+          </p>
+
+          <h3>3. Core Geometric Properties</h3>
+          <ol>
+            <li><strong>Conformality:</strong> angles between intersecting curves on the sphere are preserved exactly on the plane; azimuth arcs meet the horizon orthogonally.</li>
+            <li><strong>Circle preservation:</strong> every circle on the celestial sphere projects to an exact circle on the plane (unless it passes through the projection pole, in which case it projects to a straight line).</li>
+          </ol>
+
+          <h3>4. Computing Almucantars</h3>
+          <p>
+            An almucantar of constant altitude <var>h</var> is a small circle centered at the zenith (<var>δ</var> = <var>φ</var>) with angular radius <var>ρ</var> = 90° − <var>h</var>. Its intersections with the local meridian have declinations:
+          </p>
+          <div class="math-eq" role="math" aria-label="delta_1 = phi + (90° - h), delta_2 = phi - (90° - h)">
+            <span><var>δ</var><sub>1</sub> = <var>φ</var> + (90° − <var>h</var>), &nbsp;&nbsp; <var>δ</var><sub>2</sub> = <var>φ</var> − (90° − <var>h</var>)</span>
+          </div>
+          <p>
+            From their projected radii <var>R</var>(<var>δ</var><sub>1</sub>) and <var>R</var>(<var>δ</var><sub>2</sub>), the radius and center offset of the projected circle are obtained exactly without polygonal approximation:
+          </p>
+          <div class="math-eq" role="math" aria-label="R_proj = |R(delta_2) - R(delta_1)| / 2, r_center = (R(delta_1) + R(delta_2)) / 2">
+            <span><var>R</var><sub>proj</sub> =</span>
+            <span class="frac"><span class="frac-num">|<var>R</var>(<var>δ</var><sub>2</sub>) − <var>R</var>(<var>δ</var><sub>1</sub>)|</span><span class="frac-den">2</span></span>
+            <span>, &nbsp;&nbsp; <var>r</var><sub>center</sub> =</span>
+            <span class="frac"><span class="frac-num"><var>R</var>(<var>δ</var><sub>1</sub>) + <var>R</var>(<var>δ</var><sub>2</sub>)</span><span class="frac-den">2</span></span>
+          </div>
+        </div>
       </article>
     </section>
 
     <!-- SECCIÓN 4: FABRICACIÓN Y CORTE LÁSER -->
     <section class="tab-pane" id="tab-fabricacion" role="tabpanel">
       <article class="article-col">
+        <div data-lang-block="es">
         <h2>Fabricación física y exportación SVG para corte láser</h2>
         <p>
           Tanto el simulador web como la herramienta CLI en Python generan archivos SVG vectoriales derivados directamente de la proyección estereográfica, a escala nominal de 200 mm de diámetro total (placa interior de 176 mm de diámetro).
@@ -368,10 +467,56 @@
           </tbody>
         </table>
 
-        <div class="btn-row export-actions">
-          <button type="button" class="btn btn-solid" data-export="tympan">Descargar SVG del Tímpano actual</button>
-          <button type="button" class="btn" data-export="rete">Descargar SVG de la Araña actual</button>
         </div>
+        <div data-lang-block="en">
+          <h2>Physical Fabrication and SVG Export for Laser Cutting</h2>
+          <p>
+            Both the web simulator and the Python CLI generate vector SVG files derived directly from the stereographic projection, at a nominal overall diameter of 200 mm (176 mm inner plate diameter).
+          </p>
+
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">SVG Class</th>
+                <th scope="col">Stroke</th>
+                <th scope="col">Width</th>
+                <th scope="col">CNC / Laser Operation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>.cut</code></td>
+                <td><code>#ff0000</code> (red)</td>
+                <td>0.10 mm</td>
+                <td>Through cut (outer perimeter, 4 mm center hole, cutouts)</td>
+              </tr>
+              <tr>
+                <td><code>.engrave</code></td>
+                <td><code>#000000</code> (black)</td>
+                <td>0.20 mm</td>
+                <td>Primary vector engraving (horizon, equator, axes)</td>
+              </tr>
+              <tr>
+                <td><code>.engrave-thin</code></td>
+                <td><code>#000000</code> (black)</td>
+                <td>0.12 mm</td>
+                <td>Fine vector engraving (almucantars, inner tropic)</td>
+              </tr>
+              <tr>
+                <td><code>.label</code></td>
+                <td><code>#000000</code> (fill)</td>
+                <td>2.8 mm</td>
+                <td>Raster engraving for star labels</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="btn-row export-actions">
+          <button type="button" class="btn btn-solid" data-export="tympan" data-i18n="downloadTympan">Descargar SVG del Tímpano actual</button>
+          <button type="button" class="btn" data-export="rete" data-i18n="downloadRete">Descargar SVG de la Araña actual</button>
+        </div>
+        <div data-lang-block="es">
 
         <p class="note-rule">
           <strong>Estado de verificación:</strong> la geometría exportada está validada digitalmente; la fabricación física de una unidad de referencia no fue verificada experimentalmente todavía. Antes de cortar en latón, acrílico o madera terciada de 2–3 mm, comprobá el diámetro real del perno central y la compensación de sangría (<em>kerf</em>) de tu máquina.
@@ -384,12 +529,27 @@
           <li><strong>Araña (Rete):</strong> calar el área interior dejando el anillo de la eclíptica y los punteros estelares, o grabar sobre acrílico transparente.</li>
           <li><strong>Eje central:</strong> ensamblar con perno de 4 mm, arandela y cuña de sujeción (<em>caballo</em>) para permitir giro firme sin juego radial.</li>
         </ol>
+        </div>
+        <div data-lang-block="en">
+          <p class="note-rule">
+            <strong>Verification status:</strong> the exported geometry is digitally validated; physical fabrication of a reference unit has not yet been experimentally verified. Before cutting brass, acrylic, or 2–3 mm plywood, check the actual center-pin diameter and the kerf compensation of your laser cutter.
+          </p>
+
+          <h3>Basic Assembly Sequence</h3>
+          <ol>
+            <li><strong>Mater:</strong> cut the base disc and limb ring; bond the limb onto the rim to form the recess that holds the tympans.</li>
+            <li><strong>Interchangeable tympans:</strong> generate one plate per observing latitude (for example, La Plata −34.92° or Córdoba −31.42°).</li>
+            <li><strong>Rete:</strong> cut away the interior leaving the ecliptic ring and star pointers, or engrave onto clear acrylic.</li>
+            <li><strong>Central axis:</strong> assemble with a 4 mm pin, washer, and wedge (<em>horse</em>) so parts rotate smoothly without radial play.</li>
+          </ol>
+        </div>
       </article>
     </section>
 
     <!-- SECCIÓN 5: BIBLIOTECA PYTHON -->
     <section class="tab-pane" id="tab-python" role="tabpanel">
       <article class="article-col">
+        <div data-lang-block="es">
         <h2>Biblioteca y CLI de Python (<code>astrolabium</code>)</h2>
         <p>
           El simulador web comparte la formulación matemática del paquete Python <code>astrolabium</code> incluido en este mismo repositorio, diseñado para funcionar completamente offline.
@@ -419,16 +579,53 @@ python scripts/validate.py</code></pre>
         <p>
           En 1&nbsp;000 fechas aleatorias del siglo XXI contrastadas contra <code>astropy.time.Time.sidereal_time('mean', 'greenwich')</code>, el modelo de Tiempo Sideral Medio de Greenwich (GMST) presenta un error medio de ~0.0012° y un error máximo inferior a 0.003° (menos de 0.7 segundos de tiempo). Un astrolabio físico de 200 mm de diámetro con precisión de lectura de ±0.5 mm sobre el limbo tiene una resolución geométrica cercana a ±0.28°, por lo que el error del modelo digital queda dos órdenes de magnitud por debajo del límite instrumental físico.
         </p>
+        </div>
+        <div data-lang-block="en">
+          <h2>Python Library and CLI (<code>astrolabium</code>)</h2>
+          <p>
+            The web simulator shares the mathematical formulation of the <code>astrolabium</code> Python package included in this repository, designed to operate completely offline.
+          </p>
+
+          <h3>Local Installation</h3>
+          <pre><code>git clone https://github.com/lorenhey/astrolabium.git
+cd astrolabium
+python -m venv venv
+# Linux / macOS: source venv/bin/activate
+# Windows (PowerShell): .\venv\Scripts\Activate.ps1
+pip install -e ".[dev]"</code></pre>
+
+          <h3>Available CLI Commands</h3>
+          <pre><code># Generate a tympan plate for La Plata (-34.92°)
+astrolabium plate --latitude -34.92 --output tympan_laplata.svg
+
+# Generate a rete for the southern hemisphere
+astrolabium rete --hemisphere south --output rete_austral.svg
+
+# Build all parts (mater, tympan, rete, and rule)
+astrolabium build --latitude -34.92 --output-dir ./build/laplata</code></pre>
+
+          <h3>Tests and Astropy Cross-Validation</h3>
+          <pre><code>pytest tests/
+python scripts/validate.py</code></pre>
+          <p>
+            Across 1,000 random 21st-century dates checked against <code>astropy.time.Time.sidereal_time('mean', 'greenwich')</code>, the Greenwich Mean Sidereal Time (GMST) model shows a mean error of ~0.0012° and a maximum error below 0.003° (under 0.7 seconds of time). A physical 200 mm astrolabe read to ±0.5 mm along the limb has a geometric resolution near ±0.28°, placing the digital model two orders of magnitude below the physical reading limit.
+          </p>
+        </div>
       </article>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>
+    <p data-lang-block="es">
       <strong>ASTROLABIUM</strong> &middot; Obra original dedicada al dominio público bajo
       <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>
       (<a href="LICENSE">texto legal</a>). Las dependencias externas de Python conservan sus propias licencias.
+    </p>
+    <p data-lang-block="en">
+      <strong>ASTROLABIUM</strong> &middot; Original work dedicated to the public domain under
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>
+      (<a href="LICENSE">legal text</a>). Third-party Python dependencies retain their own licenses.
     </p>
     <p>
       <a href="https://github.com/lorenhey/astrolabium" target="_blank" rel="noopener">github.com/lorenhey/astrolabium</a>

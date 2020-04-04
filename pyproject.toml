@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astrolabium"
-version = "0.1.0"
-description = "Astronomy, geometry and the astrolabe reconstructed in software."
+version = "1.5.2"
+description = "Biblioteca y CLI en Python para geometría de astrolabios planisféricos, astronomía de posición y generación de placas SVG. / Python library and CLI for planispheric astrolabe geometry, positional astronomy, and SVG plate generation."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
@@ -13,9 +13,6 @@ classifiers = [
     "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Astronomy"
-]
-authors = [
-    { name = "Loren", email = "loren@example.com" }
 ]
 dependencies = [
     "numpy>=1.20.0",

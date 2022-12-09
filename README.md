@@ -1,89 +1,84 @@
 # ASTROLABIUM
 
-> **Astronomía de Posición, Geometría y el Astrolabio Planisférico Reconstruido en Software.**
-> 
-> *Un instrumento analógico milenario que comprime la bóveda celeste en dos discos de latón.*
+> An astrolabe compresses a surprising amount of astronomy into two rotating pieces of metal.
 
-[![GitHub Pages](https://img.shields.io/badge/Demo%20En%20Vivo-GitHub%20Pages-d4af37?style=for-the-badge&logo=github)](https://lorenhey.github.io/astrolabium/)
-[![Python](https://img.shields.io/badge/Python-3.12-blue?style=flat-square&logo=python)](https://python.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+Reconstrucción geométrica y astronómica del astrolabio planisférico en software. Combina una biblioteca y CLI en Python con un simulador web estático (sin backend ni CDNs externos) que deriva el tímpano, la araña y las efemérides desde proyección estereográfica y astronomía de posición.
 
----
-
-## 🌐 Simulador Web Interactivo (Zero-Backend)
-
-Probá el astrolabio directamente en tu navegador sin instalar dependencias:
-
-👉 **[https://lorenhey.github.io/astrolabium/](https://lorenhey.github.io/astrolabium/)**
-
-- **Simulación a 60 FPS:** Arrastrá libremente la Araña (*Rete*), la Regla delantera (*Rule*) y la Alhidada trasera con el mouse o pantalla táctil.
-- **Doble Cara (Anverso y Reverso):** Alterná entre el frente (Tímpano de latitud, Eclíptica y Estrellas) y el dorso (Cuadrado de Sombras para agrimensura y calendario zodiacal).
-- **Astrolabio Septentrional y Austral:** Soporte matemático riguroso para latitudes de ambos hemisferios (proyección desde el Polo Sur o Polo Norte Celeste).
-- **Efemérides en Tiempo Real:** Cálculo instantáneo de Día Juliano (JD), Tiempo Sideral Local (LST), posición aparente del Sol y coordenadas horizontales (altitud y acimut) de las estrellas visibles.
-- **Exportación Paramétrica para Corte Láser (SVG):** Generación de archivos vectoriales listos para CNC en madera, acrílico o latón.
+- **Sitio web (GitHub Pages):** [https://lorenhey.github.io/astrolabium/](https://lorenhey.github.io/astrolabium/)
+- **Licencia de la obra original:** [CC0 1.0 Universal (Dominio Público)](https://creativecommons.org/publicdomain/zero/1.0/) — ver [`LICENSE`](LICENSE)
 
 ---
 
-## 🧭 ¿Qué es un Astrolabio Planisférico?
+## Simulador web estático
 
-Antes de los relojes de péndulo y los telescopios, el astrolabio era la computadora astronómica de mano definitiva. Se basa en la **proyección estereográfica conforme** de la esfera celeste sobre el plano del ecuador:
+El sitio en la raíz del repositorio (`index.html`, `css/style.css`, `js/`) corre íntegramente en el navegador sin dependencias externas:
+
+- **Anverso y reverso interactivos:** arrastrá la Araña (*Rete*), la Regla delantera (*Rule*) o la Alhidada trasera directamente sobre el lienzo o ajustalas desde los controles numéricos.
+- **Hemisferio Norte y Hemisferio Sur:** conmutación automática entre proyección desde el Polo Sur Celeste (latitudes positivas) y desde el Polo Norte Celeste (latitudes negativas, incluyendo presets para La Plata, Buenos Aires, Córdoba y Ushuaia).
+- **Efemérides del instante:** Día Juliano (JD), Tiempo Sideral Local (LST), posición solar eclíptica/ecuatorial/horizontal, lectura de altitud y Cuadrado de Sombras (*Umbra Recta* y *Umbra Versa*), y tabla de estrellas visibles del catálogo de 24 estrellas de la Araña.
+- **Exportación vectorial y de datos:** descarga directa de SVG del Tímpano y de la Araña a escala nominal de 200 mm para corte/grabado láser, además de exportación JSON de la sesión.
+- **Temas visuales:** selector `Sistema / Oscuro / Claro` (por defecto `Sistema`, respetando `prefers-color-scheme`) en paletas clásicas blanco/negro sincronizadas entre interfaz y canvas.
+
+---
+
+## Fundamento matemático
+
+La geometría del instrumento surge de la **proyección estereográfica polar** de la esfera celeste sobre el plano ecuatorial:
 
 $$R(\delta) = R_{\text{eq}} \tan\left(\frac{90^\circ \mp \delta}{2}\right)$$
 
-### Propiedades Matemáticas Clave
-1. **Preservación de Ángulos (Conformalidad):** Los acimutes y meridianos se cortan ortogonalmente sin distorsión angular.
-2. **Preservación Circular:** Cualquier círculo sobre la esfera celeste proyecta como un círculo exacto en el plano, permitiendo trazar almucantarates y la eclíptica con compás o código vectorial puro.
+1. **Conformalidad:** los ángulos sobre la esfera se preservan en el plano (los arcos de acimut cortan ortogonalmente al horizonte).
+2. **Preservación de círculos:** todo círculo en la esfera celeste proyecta como un círculo exacto en el plano (salvo los que pasan por el polo de proyección, que proyectan como rectas).
 
 ---
 
-## 📦 Biblioteca y CLI de Python (`astrolabium`)
+## Biblioteca y CLI de Python (`astrolabium`)
 
 ### Instalación
 
 ```bash
-# Clonar el repositorio
 git clone https://github.com/lorenhey/astrolabium.git
 cd astrolabium
-
-# Crear entorno virtual e instalar con dependencias científicas
-uv venv
-source .venv/bin/activate  # En Windows: .venv\Scripts\Activate.ps1
-uv pip install -e ".[dev]"
+python -m venv venv
+source venv/bin/activate  # En Windows (PowerShell): .\venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
 ```
 
-### Generación por Línea de Comandos
+### Uso por línea de comandos
 
 ```bash
-# Generar tímpano para La Plata / Buenos Aires (-34.92°)
+# Generar tímpano para La Plata (-34.92°)
 astrolabium plate --latitude -34.92 --output tympan_laplata.svg
 
 # Generar araña austral con catálogo estelar
 astrolabium rete --hemisphere south --output rete_austral.svg
 
-# Construir el astrolabio físico completo (Madre, Tímpano, Araña y Regla)
+# Construir todas las piezas (mater, tympan, rete y rule)
 astrolabium build --latitude -34.92 --output-dir ./build/laplata/
 ```
 
-### Validación de Precisión
-
-Los algoritmos de `astrolabium` están validados contra la biblioteca de referencia astrofísica **Astropy** (error interno en GMST $< 0.00001^\circ$):
+### Validación numérica contra Astropy
 
 ```bash
-pytest
+pytest tests/
 python scripts/validate.py
 ```
 
----
-
-## 📚 Documentación Técnica e Histórica
-
-- [`docs/mathematics/stereographic_projection.md`](docs/mathematics/stereographic_projection.md): Demostración analítica de la proyección.
-- [`docs/astrolabe/anatomy.md`](docs/astrolabe/anatomy.md): Componentes físicos del instrumento.
-- [`docs/fabrication/laser_cutting.md`](docs/fabrication/laser_cutting.md): Guía de corte láser y ensamblaje.
-- [`examples/precision_experiment.md`](examples/precision_experiment.md): Análisis de precisión instrumental vs digital.
+En 1 000 fechas aleatorias del siglo XXI contrastadas contra `astropy.time.Time.sidereal_time('mean', 'greenwich')`, el cálculo de GMST presenta un error medio de ~0.0012° y un error máximo menor a 0.003° (frente a la resolución geométrica aproximada de ±0.28° de un astrolabio físico de 200 mm leído a ±0.5 mm).
 
 ---
 
-## 📄 Licencia
+## Documentación técnica
 
-Código bajo licencia MIT. Documentación bajo CC BY 4.0.
+- [`docs/mathematics/stereographic_projection.md`](docs/mathematics/stereographic_projection.md): derivación de la proyección estereográfica.
+- [`docs/astrolabe/anatomy.md`](docs/astrolabe/anatomy.md): componentes clásicos del instrumento.
+- [`docs/fabrication/laser_cutting.md`](docs/fabrication/laser_cutting.md): consideraciones de corte y grabado láser.
+- [`examples/precision_experiment.md`](examples/precision_experiment.md): comparación entre error geométrico digital y resolución física.
+
+---
+
+## Licencia y dominio público
+
+Todo el contenido original de este repositorio (código Python, aplicación web estática HTML/CSS/JS, pruebas, scripts y documentación propia) se dedica al dominio público bajo **[CC0 1.0 Universal (CC0-1.0)](https://creativecommons.org/publicdomain/zero/1.0/)**. El texto legal íntegro figura en [`LICENSE`](LICENSE).
+
+Las bibliotecas externas instaladas mediante gestores de paquetes (`numpy`, `scipy`, `astropy`, `svgwrite`, `typer`, `pydantic` y herramientas de desarrollo) **no** forman parte de esta dedicación y conservan sus respectivas licencias originales. La interfaz web no carga scripts, fuentes ni hojas de estilo de terceros por CDN.

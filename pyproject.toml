@@ -8,7 +8,12 @@ version = "0.1.0"
 description = "Astronomy, geometry and the astrolabe reconstructed in software."
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = { file = "LICENSE" }
+classifiers = [
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy"
+]
 authors = [
     { name = "Loren", email = "loren@example.com" }
 ]
